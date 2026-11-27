@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "previewLabel": "CONCEPT PREVIEW",
+  "simulationLabel": "DEMO · SIMULATED DATA",
+  "caseId": "AB-DEMO-001",
+  "organization": "Vellum Junction Acoustics",
+  "room": {
+    "name": "Studio 01",
+    "type": "Recording-room renovation",
+    "dimensionsMeters": [6.4, 4.8, 3.0]
+  },
+  "comparison": {
+    "metric": "Illustrative reverberation time",
+    "unit": "s",
+    "bandsHz": [125, 250, 500, 1000, 2000, 4000],
+    "commonWallFinish": "Fabric-faced absorptive panels on designated wall areas",
+    "selectedDesignOption": "B",
+    "alternatives": [
+      {
+        "id": "A",
+        "ceiling": "Perforated gypsum",
+        "assumedBackingMm": 25,
+        "predictedSeconds": [0.63, 0.53, 0.46, 0.40, 0.38, 0.37]
+      },
+      {
+        "id": "B",
+        "ceiling": "Timber slats",
+        "assumedBackingMm": 25,
+        "predictedSeconds": [0.59, 0.45, 0.36, 0.32, 0.30, 0.30],
+        "assumptionSourceId": "AB-01-EST"
+      }
+    ]
+  },
+  "fieldReading": {
+    "metric": "Illustrative reverberation time",
+    "bandHz": 500,
+    "measuredSeconds": 0.43,
+    "selectedDesignPredictedSeconds": 0.36,
+    "measuredMinusPredictedSeconds": 0.07,
+    "recordedInstalledBackingMm": 50,
+    "sourceId": "AB-01-FT",
+    "limitations": "Only the example frequency point is shown. Complete test setup and repeat-position data are unavailable."
+  },
+  "sources": [
+    {
+      "id": "AB-01-A301",
+      "title": "Reflected ceiling plan A-301",
+      "version": "Rev C",
+      "issueDate": "2026-08-14",
+      "location": "Sheet A-301, detail 4",
+      "excerpt": "Timber-slat ceiling reference and room dimensions. Backing depth unspecified in this detail.",
+      "relation": "Design context",
+      "fictional": true
+    },
+    {
+      "id": "AB-01-EST",
+      "title": "Initial comparison",
+      "version": "v1.0",
+      "issueDate": "2026-08-17",
+      "location": "Option B assumptions, line 3",
+      "excerpt": "Option B assumed 25 mm backing.",
+      "relation": "Original assumption",
+      "fictional": true
+    },
+    {
+      "id": "AB-01-SPEC",
+      "title": "Approved finish schedule",
+      "version": "Rev D",
+      "issueDate": "2026-08-28",
+      "location": "Row C-02",
+      "excerpt": "Approved 50 mm backing in the timber-slat assembly.",
+      "relation": "Approved finish",
+      "fictional": true
+    },
+    {
+      "id": "AB-01-INST",
+      "title": "Installation verification",
+      "version": "v1.0",
+      "issueDate": "2026-09-18",
+      "location": "Item C-02",
+      "excerpt": "Installer record confirms 50 mm backing for Studio 01.",
+      "relation": "As-built evidence",
+      "fictional": true
+    },
+    {
+      "id": "AB-01-FT",
+      "title": "Field measurement excerpt",
+      "version": "v1.0",
+      "issueDate": "2026-09-24",
+      "location": "Row 500 Hz",
+      "excerpt": "Fictional post-installation reading of 0.43 s.",
+      "relation": "Field difference that prompts review",
+      "fictional": true
+    }
+  ],
+  "proposedFinding": {
+    "kind": "Simulated AI-supported suggestion",
+    "summary": "Use 50 mm backing as the future input for the same verified timber-slat assembly.",
+    "sourceIds": ["AB-01-EST", "AB-01-SPEC", "AB-01-INST"],
+    "scope": "Future estimates using the verified assembly"
+  },
+  "unresolvedGap": {
+    "status": "Open",
+    "summary": "Cause of the 500 Hz predicted-to-measured difference remains unassigned.",
+    "owner": "Mira Rowan",
+    "nextAction": "Verify field-test setup and request repeat-position data.",
+    "sourceIds": ["AB-01-FT"]
+  },
+  "assignedReviewer": {
+    "name": "Mira Rowan",
+    "role": "Acoustic project lead",
+    "fictional": true
+  },
+  "reviewedDecision": {
+    "state": "Approved input update",
+    "action": "Approve future input change",
+    "actor": "Mira Rowan",
+    "at": "2026-09-28T10:30:00Z",
+    "note": "Use 50 mm for this verified assembly in the next estimate. Keep the 500 Hz difference open for investigation."
+  },
+  "decisionHistory": [
+    {
+      "at": "2026-09-25T14:00:00Z",
+      "actor": "Fictional workbench",
+      "action": "Assigned review"
+    },
+    {
+      "at": "2026-09-28T10:30:00Z",
+      "actor": "Mira Rowan",
+      "action": "Approved future input change and left measurement follow-up open"
+    }
+  ],
+  "caseStatus": "Reviewed input · Open measurement follow-up",
+  "export": {
+    "status": "Example export",
+    "format": "json",
+    "generatedAt": "2026-09-28T10:35:00Z"
+  }
+}

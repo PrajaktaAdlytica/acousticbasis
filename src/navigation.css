@@ -1,0 +1,76 @@
+.mobile-header-actions { display: none; }
+.nav-group { position: relative; }
+.navigation .nav-trigger { background: transparent; color: inherit; border: 0; border-left: 1px solid var(--line); font-size: 1rem; font-weight: 530; }
+.nav-caret { margin-left: .14rem; transition: transform .18s; }
+.nav-trigger[aria-expanded=true] { background: #e8eddd; }
+.nav-trigger[aria-expanded=true] .nav-caret { transform: rotate(180deg); }
+.navigation .nav-link[aria-current=page] { font-weight: 660; }
+.nav-dropdown {
+  position: absolute; z-index: 11; top: calc(100% + 9px); left: -.4rem;
+  width: 346px; padding: .44rem; background: #f8f7ef; border: 1px solid #aeb9a3; border-radius: 9px;
+  box-shadow: 0 14px 31px #27332226; animation: dropdown-settle .18s ease-out;
+}
+@keyframes dropdown-settle { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.nav-dropdown[hidden] { display: none; }
+.dropdown-link { display: grid; grid-template-columns: 32px minmax(0,1fr) 16px; gap: .63rem; align-items: center; padding: .56rem .49rem; border: 1px solid transparent; border-radius: 6px; text-decoration: none; }
+.dropdown-link:is(:hover,:focus-visible,[aria-current=page]) { background: #ebefdf; border-color: #cfdbc3; }
+.dropdown-icon { width: 32px; height: 32px; display: inline-grid; place-items: center; border: 1px solid #bac7af; border-radius: 4px; }
+.dropdown-link strong { display: block; font-size: .88rem; line-height: 1.25; }
+.dropdown-link small { display: block; margin-top: .18rem; color: var(--muted); font-size: .72rem; line-height: 1.37; }
+.dropdown-arrow { opacity: .55; transition: transform .2s; }
+.dropdown-link:is(:hover,:focus-visible) .dropdown-arrow { opacity: 1; transform: translate(2px,-2px); }
+.dropdown-overview { display: flex; justify-content: space-between; align-items: center; padding: .55rem .53rem .34rem; margin-top: .18rem; border-top: 1px solid var(--line); text-decoration: none; font-size: .82rem; font-weight: 620; }
+
+.sign-in-layout { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1fr); gap: clamp(1.25rem,7vw,7.5rem); align-items: center; max-width: 1200px; padding-block: clamp(50px,8vw,112px); min-height: min(675px,calc(100svh - 74px)); }
+.sign-in-form-pane { max-width: 455px; }
+.sign-in-emblem { display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 1.18rem; background: var(--matcha); border: 1px solid #aab79e; border-radius: 7px; }
+.sign-in-emblem img { width: 34px; height: auto; }
+.sign-in-form-pane h1 { font-size: clamp(2.75rem,5vw,5.2rem); }
+.sign-in-form-pane > p { margin-top: .73rem; color: var(--muted); max-width: 41ch; }
+.sign-in-form { display: grid; gap: .51rem; margin-top: 1.75rem; }
+.sign-in-form label { font-size: .91rem; font-weight: 635; }
+.sign-in-form input { width: 100%; min-height: 49px; background: var(--white); border: 1px solid #9ea895; border-radius: 6px; padding: .7rem .77rem; }
+.sign-in-note { color: var(--muted); font-size: .82rem; margin: 0; }
+.sign-in-form .button { justify-content: start; width: 100%; margin-top: .4rem; }
+.sign-in-form .button > svg:last-child { margin-left: auto; }
+.sign-in-links { display: grid; gap: .65rem; margin-top: 1.28rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .86rem; }
+.sign-in-confirmation { display: grid; justify-items: start; gap: .53rem; padding: 1.12rem; margin-top: 1.25rem; border: 1px solid #bdcbb1; border-radius: 8px; }
+.sign-in-confirmation h2 { font-size: clamp(1.65rem,3vw,2.2rem); }
+.sign-in-confirmation p { font-size: .88rem; }
+.sign-in-confirmation .button { margin-top: .42rem; }
+.sign-in-sheet { border: 1px solid #aab79e; border-radius: 12px; padding: clamp(.8rem,2.3vw,2rem); overflow: hidden; }
+.sign-in-sheet-header { display: flex; justify-content: space-between; align-items: center; gap: .4rem; padding-bottom: .6rem; border-bottom: 1px solid #aebca2; }
+.sign-in-sheet-header > span:first-child { display: flex; align-items: center; gap: .45rem; }
+.sign-in-sheet img { mix-blend-mode: multiply; width: 100%; height: auto; max-height: 385px; object-fit: contain; margin: .85rem 0; }
+.sign-in-sheet-caption { display: flex; flex-wrap: wrap; gap: .62rem; justify-content: space-between; align-items: center; border-top: 1px solid #aebca2; padding-top: .83rem; }
+.sign-in-sheet-caption h2 { font-size: clamp(1.65rem,3vw,2.55rem); }
+.sign-in-sheet-caption p { font-size: .86rem; margin-top: .3rem; }
+
+@media (max-width: 1023px) {
+  .navigation .nav-link { padding-inline: .56rem; }
+  .navigation .draft-button { margin-left: .55rem; }
+}
+@media (max-width: 960px) {
+  .header-inner { height: 62px; }
+  .mobile-header-actions { display: flex; align-items: center; gap: clamp(.25rem,1.2vw,.7rem); }
+  .mobile-sign-in { display: inline-flex; align-items: center; gap: .23rem; padding: .48rem .36rem; font-size: .84rem; text-decoration: none; white-space: nowrap; }
+  .mobile-toggle { display: inline-grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+  .navigation { display: none; }
+  .navigation.is-open { display: grid; align-items: stretch; gap: .15rem; position: absolute; top: 62px; left: 0; right: 0; padding: .6rem max(18px,3.125vw) .75rem; background: var(--paper); border-bottom: 1px solid var(--line); max-height: calc(100dvh - 62px); overflow-y: auto; overscroll-behavior: contain; }
+  .navigation .nav-link, .navigation .nav-trigger { width: 100%; min-height: 42px; border: 0; padding: .55rem .58rem; text-align: left; }
+  .navigation .nav-trigger .nav-caret { margin-left: auto; }
+  .navigation .desktop-sign-in { display: none; }
+  .navigation .draft-button { margin: .23rem 0 0; }
+  .nav-dropdown { position: static; width: 100%; box-shadow: none; border-radius: 6px; margin: .13rem 0 .38rem; animation: none; }
+  #studio-study { scroll-margin-top: 62px; }
+  .story-stage[data-scrubbing] { height: calc(100svh - 62px); }
+}
+@media (max-width: 690px) {
+  .sign-in-layout { grid-template-columns: minmax(0,1fr); gap: 2rem; min-height: auto; padding-block: 37px 60px; }
+  .sign-in-form-pane { max-width: none; }
+  .sign-in-sheet img { max-height: 310px; }
+}
+@media (max-width: 435px) {
+  .site-header .wordmark img { width: clamp(153px, 49vw, 192px); }
+  .mobile-sign-in .sketch-icon { display: none; }
+}
