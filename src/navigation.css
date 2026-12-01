@@ -74,3 +74,16 @@
   .site-header .wordmark img { width: clamp(153px, 49vw, 192px); }
   .mobile-sign-in .sketch-icon { display: none; }
 }
+
+.funding-announcement { background: #e4ead7; border-bottom: 1px solid #bac6aa; padding: .8rem max(19px, 3.125vw); }
+.funding-announcement a { display: flex; justify-content: center; align-items: center; gap: .6rem 1.2rem; flex-wrap: wrap; text-decoration: none; font-size: .86rem; line-height: 1.5; }
+.funding-announcement time { font-variant-numeric: tabular-nums; }
+.funding-announcement a:hover strong { text-decoration: underline; }
+.footer-intro address, .press-article address { font-style: normal; line-height: 1.65; white-space: pre-wrap; font-size: .9rem; }
+.contact-email { user-select: text; overflow-wrap: anywhere; }
+.press-article { max-width: 1000px; }
+.press-article h1 { margin-block: 1rem 1.6rem; }
+.press-article h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin-block: 2.1rem .8rem; }
+.press-article address { margin-top: 1rem; }
+.press-article .contact-email { margin-block: .8rem; }
+@media (max-width: 600px) { .funding-announcement a { justify-content: flex-start; gap: .3rem .7rem; } }

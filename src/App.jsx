@@ -91,14 +91,14 @@ function Header({ path }) {
 const footerLinks = [
   { title: 'Platform', icon: Blueprint, items: modules.map((module) => [module.title, '/platform/' + module.id]) },
   { title: 'Explore', icon: Compass, items: [['Fictional walkthrough', '/demo'], ['Use cases', '/use-cases'], ['Pricing', '/pricing'], ['Evaluation scorecard', '/resources/evaluation-scorecard']] },
-  { title: 'Company', icon: Buildings, items: [['About', '/about'], ['Contact', '/contact'], ['Trust', '/trust'], ['Sign in', '/sign-in']] },
+  { title: 'Company', icon: Buildings, items: [['News', '/news'], ['About', '/about'], ['Contact', '/contact'], ['Trust', '/trust'], ['Sign in', '/sign-in']] },
 ];
 
 function Footer({ motionOff, onToggleMotion }) {
   return <footer className="site-footer atlas-footer">
     <div className="wrap">
       <div className="footer-grid">
-        <div className="footer-intro"><Brand /><p>Building acoustics design comparisons.</p><a href="/demo" className="draft-link"><Sketch icon={Compass} size={19} /><InkLabel>Explore the fictional case</InkLabel><ArrowUpRight size={16} /></a></div>
+        <div className="footer-intro"><Brand /><p>Building acoustics design comparisons.</p><address>V Korytech 1536/8<br />100 00  Praha<br />CZECHIA</address><span className="contact-email" aria-disabled="true">hello@acousticbasis.com</span><a href="/demo" className="draft-link"><Sketch icon={Compass} size={19} /><InkLabel>Explore the fictional case</InkLabel><ArrowUpRight size={16} /></a></div>
         {footerLinks.map(({ title, icon, items }) => <div className="footer-column" key={title}><h2><Sketch icon={icon} size={23} />{title}</h2>{items.map(([label, href]) => <a key={href} href={href} className="draft-link"><span>{label}</span><ArrowUpRight size={15} aria-hidden="true" /></a>)}</div>)}
       </div>
       <div className="footer-plate" data-ink-field aria-hidden="true">
@@ -183,7 +183,7 @@ function UseCaseCards() {
 function PilotCards() {
   return <div className="pilot-grid">
     <article className="pilot-card tone-matcha" data-reveal="left"><Sketch icon={ClipboardText} size={28} /><h3>Paid Treatment Comparison evaluation</h3><p>Replay an authorized cohort of comparable completed rooms against your current process. Agree the baseline, reviewer and signed scope before work starts.</p><ul className="checklist"><li><CheckCircle />Room drawings and approved specifications</li><li><CheckCircle />Matched field measurements</li><li><CheckCircle />A data owner and named acoustic reviewer</li></ul><LinkButton href="/pilot">Discuss a paid evaluation</LinkButton></article>
-    <article className="pilot-card tone-apricot" data-reveal="right"><Sketch icon={Ruler} size={28} /><h3>Proposed annual consultancy license</h3><strong className="price">$30,000<span> / year</span></strong><p>Price hypothesis scoped by active projects. The paid evaluation is quoted separately.</p><a className="text-action" href="/pricing">See scope and pricing <ArrowRight size={16} /></a></article>
+    <article className="pilot-card tone-apricot" data-reveal="right"><Sketch icon={Ruler} size={28} /><h3>Proposed annual consultancy license</h3><strong className="price">30 000 CZK<span> / year</span></strong><p>Price hypothesis scoped by active projects. The paid evaluation is quoted separately.</p><a className="text-action" href="/pricing">See scope and pricing <ArrowRight size={16} /></a></article>
   </div>;
 }
 
@@ -230,7 +230,7 @@ function FormPage({ kind }) {
   }
 
   return <section className="wrap form-layout">
-    <div className="form-intro"><h1>{heading}</h1><p>{pilot ? 'Tell us which completed room type you could replay, what records you can access, and who would own the technical review.' : feedback ? 'Inspect the fictional decision and tell us what is missing from the evidence.' : 'Use this concept intake to explore commercial, research and partner inquiries.'}</p><div className={'form-side tone-' + (pilot ? 'matcha' : 'pink')}><ClipboardText size={26} /><h2>{pilot ? 'Evaluation scope' : 'Studio 01 example'}</h2><p>{pilot ? 'Treatment Comparison. Paid evaluation quoted separately. Proposed annual license: $30,000, scoped by active projects.' : 'A reviewed backing correction with an open field-test question.'}</p><a href={pilot ? '/resources/evaluation-scorecard' : '/demo'}>{pilot ? 'Read the evaluation scorecard' : 'Explore the fictional case'}</a></div></div>
+    <div className="form-intro"><h1>{heading}</h1><p>{pilot ? 'Tell us which completed room type you could replay, what records you can access, and who would own the technical review.' : feedback ? 'Inspect the fictional decision and tell us what is missing from the evidence.' : 'Use this concept intake to explore commercial, research and partner inquiries.'}</p><div className={'form-side tone-' + (pilot ? 'matcha' : 'pink')}><ClipboardText size={26} /><h2>{pilot ? 'Evaluation scope' : 'Studio 01 example'}</h2><p>{pilot ? 'Treatment Comparison. Paid evaluation quoted separately. Proposed annual license: 30 000 CZK, scoped by active projects.' : 'A reviewed backing correction with an open field-test question.'}</p><a href={pilot ? '/resources/evaluation-scorecard' : '/demo'}>{pilot ? 'Read the evaluation scorecard' : 'Explore the fictional case'}</a></div></div>
     <form className="intake-form" onSubmit={submit}>
       <p className="form-note"><strong>Concept preview.</strong> Submissions stay on this page and are cleared when you leave. Use fictional information here.</p>
       {status ? <div className="form-confirm" role="status"><CheckCircle size={28} /><h2>Example request completed.</h2><p>The proposed intake would use this information to discuss scope and access after follow-up consent.</p><button className="button outline" type="button" onClick={() => setStatus(false)}>Start another example</button></div> : <>
@@ -311,8 +311,34 @@ function SignIn() {
   </section>;
 }
 
+
+function FundingAnnouncement() {
+  return <aside className="funding-announcement" aria-label="Funding announcement"><a href="/news/redqueen-funding"><time dateTime="2026-11-18">18. 11. 2026</time><strong>AcousticBasis raises USD 850,000 from RedQueen Fund</strong><span>Read the announcement ↗</span></a></aside>;
+}
+
+function FundingArticle() {
+  return <article className="wrap simple-page press-article">
+    <span className="technical">Company news · <time dateTime="2026-11-18">18. 11. 2026</time></span>
+    <h1>AcousticBasis announces USD 850,000 in funding from RedQueen Fund.</h1>
+    <p className="page-deck">Praha, Czechia — AcousticBasis has secured USD 850,000 in funding from RedQueen Fund. The announcement is dated 18 November 2026.</p>
+    <h2>Evidence for building acoustics decisions</h2>
+    <p>AcousticBasis develops a workflow for acoustic consultants and building services engineers to compare acoustic designs against what was measured after installation. AI reads room plans and identifies dimensions, construction details and material assumptions for consultants to review alongside their sources.</p>
+    <p>The product suite comprises Room Plan Intake, Treatment Comparison, Transmission Paths and Acoustic Test Review. Treatment Comparison is the first paid evaluation module, connecting treatment alternatives with approved specifications, installed materials and field measurements.</p>
+    <h2>A reviewable path from drawing to measurement</h2>
+    <p>The public walkthrough presents a fictional recording-room renovation. It shows how a consultant can inspect the source behind a suggested material correction, record a reviewed decision and retain an unresolved measurement question in the exported record.</p>
+    <p>Acoustic consultants select engineering methods, confirm field measurements and approve design advice. Evaluations compare the proposed workflow with the consultancy’s current process using representative records and an agreed review protocol.</p>
+    <h2>About AcousticBasis</h2>
+    <p>AcousticBasis operates in the built environment sector from Czechia, serving acoustic consultancy teams working on studios, offices and campuses.</p>
+    <address>V Korytech 1536/8<br />100 00  Praha<br />CZECHIA</address>
+    <p className="contact-email" aria-disabled="true">hello@acousticbasis.com</p>
+    <p>Investor website · <a href="https://redqueenfund.com" target="_blank" rel="noreferrer">RedQueen Fund</a></p>
+    <div className="cta-row"><LinkButton href="/demo">Explore Treatment Comparison</LinkButton><LinkButton href="/contact" variant="outline">Contact AcousticBasis</LinkButton></div>
+  </article>;
+}
+
 function RouteContent({ path }) {
   if (path === '/') return <Home />;
+  if (path === '/news' || path === '/news/redqueen-funding') return <FundingArticle />;
   if (path === '/sign-in') return <SignIn />;
   if (/^\/demo(?:\/(?:queue|cases\/studio-0[12]))?$/.test(path)) return <Demo path={path} />;
   if (['/pilot', '/feedback', '/contact'].includes(path)) return <FormPage kind={path.slice(1)} />;
@@ -343,6 +369,7 @@ export function App() {
     const item = [...modules, ...useCases].find((entry) => entry.id === slug);
     if (item) document.title = item.title + ' | AcousticBasis';
     if (path.startsWith('/demo')) document.title = 'Fictional walkthrough | AcousticBasis';
+    if (path.startsWith('/news')) document.title = 'USD 850,000 funding from RedQueen Fund | AcousticBasis';
     if (path === '/sign-in') document.title = 'Sign in | AcousticBasis';
   }, [path]);
   function toggleMotion() {
@@ -354,5 +381,5 @@ export function App() {
       // The current view can still honor the choice when storage is unavailable.
     }
   }
-  return <div ref={root} className="site" data-motion={motionOff ? 'off' : 'on'}><a className="skip-link" href="#main-content">Skip to content</a><Header path={path} /><main id="main-content"><RouteContent path={path} /></main><Footer motionOff={motionOff} onToggleMotion={toggleMotion} /></div>;
+  return <div ref={root} className="site" data-motion={motionOff ? 'off' : 'on'}><a className="skip-link" href="#main-content">Skip to content</a><Header path={path} /><main id="main-content"><FundingAnnouncement /><RouteContent path={path} /></main><Footer motionOff={motionOff} onToggleMotion={toggleMotion} /></div>;
 }
