@@ -49,7 +49,7 @@ const studioTwoGap = {
 };
 
 function fileDate(value) {
-  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value));
+  return new Intl.DateTimeFormat('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
 }
 
 export function Workbench({ initialCase = 'studio-01' }) {
